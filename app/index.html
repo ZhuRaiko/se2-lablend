@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LabLend - Equipment Borrowing</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div>
+      <div class="brand">LabLend</div>
+      <div class="brand-sub">Equipment borrowing</div>
+    </div>
+
+    <nav>
+      <button type="button" class="nav-item" data-nav="dashboard">Dashboard</button>
+      <button type="button" class="nav-item" data-nav="equipment">Equipment</button>
+      <button type="button" class="nav-item" data-nav="borrow">Borrow</button>
+      <button type="button" class="nav-item" data-nav="records">Records</button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button type="button" id="reset-button" class="reset-button">Reset data</button>
+      <strong>Laboratory Custodian</strong>
+      <span>Computer Laboratory</span>
+    </div>
+  </aside>
+
+  <main>
+    <div id="storage-notice" class="banner error" role="alert" hidden></div>
+
+    <!-- Dashboard -->
+    <section id="view-dashboard" class="view">
+      <h1>Dashboard</h1>
+      <p class="subtitle">Today's overview of laboratory equipment</p>
+
+      <div class="stats">
+        <div class="card stat stat-total"><strong id="total-units"></strong><span>Total units</span></div>
+        <div class="card stat stat-available"><strong id="available-units"></strong><span>Available now</span></div>
+        <div class="card stat stat-borrowed"><strong id="borrowed-units"></strong><span>Currently borrowed</span></div>
+      </div>
+
+      <div class="columns">
+        <div class="card">
+          <h2>Unreturned equipment</h2>
+          <div id="unreturned-list"></div>
+          <div class="actions">
+            <button type="button" class="button outline" id="view-unreturned-button">View unreturned</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Stock levels</h2>
+          <div id="stock-levels"></div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="button outline" data-nav="equipment">View all equipment</button>
+        <button type="button" class="button" data-nav="borrow">New borrowing</button>
+      </div>
+    </section>
+
+    <!-- Equipment inventory -->
+    <section id="view-equipment" class="view" hidden>
+      <h1>Equipment inventory</h1>
+      <p class="subtitle">Available quantity for each equipment item</p>
+      <div id="equipment-cards" class="equipment-grid"></div>
+    </section>
+
+    <!-- Borrow form -->
+    <section id="view-borrow" class="view" hidden>
+      <h1>Borrow equipment</h1>
+      <p class="subtitle">Record a new borrowing. All fields are required.</p>
+
+      <div class="borrow-layout">
+        <form id="borrow-form" class="card" novalidate>
+          <label for="student-name">Student name</label>
+          <input id="student-name" type="text" placeholder="Enter full name" autocomplete="off">
+          <p class="field-error" id="student-name-error"></p>
+
+          <label for="student-id">Student ID</label>
+          <input id="student-id" type="text" placeholder="Enter student ID" autocomplete="off">
+          <p class="field-error" id="student-id-error"></p>
+
+          <label for="equipment-select">Equipment</label>
+          <select id="equipment-select"></select>
+          <p class="field-error" id="equipment-select-error"></p>
+
+          <label for="quantity">Quantity</label>
+          <!-- type="text" so that letters, decimals and "1e3" reach our own validation -->
+          <input id="quantity" type="text" inputmode="numeric" placeholder="Enter quantity" autocomplete="off">
+          <p class="field-error" id="quantity-error"></p>
+
+          <div class="actions">
+            <button type="button" class="button outline" id="cancel-borrow-button">Cancel</button>
+            <button type="submit" class="button">Confirm borrowing</button>
+          </div>
+        </form>
+
+        <div class="card summary">
+          <h2>Borrowing summary</h2>
+          <dl id="borrow-summary"></dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Records table -->
+    <section id="view-records" class="view" hidden>
+      <h1>Transaction records</h1>
+      <p class="subtitle">All borrowing transactions and their status</p>
+
+      <div class="filters">
+        <button type="button" class="filter" data-filter="ALL">All</button>
+        <button type="button" class="filter" data-filter="BORROWED">Borrowed</button>
+        <button type="button" class="filter" data-filter="RETURNED">Returned</button>
+      </div>
+
+      <div class="card table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Student</th><th>Student ID</th><th>Equipment</th>
+              <th>Qty</th><th>Status</th><th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="records-body"></tbody>
+        </table>
+        <p id="records-empty" class="empty">No transactions to show.</p>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="button" data-nav="borrow">New borrowing</button>
+      </div>
+    </section>
+
+    <!-- Shared page for: receipt, return confirmation, return success, transaction details -->
+    <section id="view-detail" class="view" hidden>
+      <h1 id="detail-title"></h1>
+      <p class="subtitle" id="detail-subtitle"></p>
+      <div id="detail-banner" class="banner"></div>
+      <div class="card"><dl id="detail-list" class="detail-list"></dl></div>
+      <div id="detail-actions" class="actions"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
